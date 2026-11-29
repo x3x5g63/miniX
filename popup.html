@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniX Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="MiniX" class="logo">
+        <div>
+          <h1 class="title">MiniX</h1>
+          <p class="subtitle" data-i18n="subtitle">Clean X Reader</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="langToggle" class="lang-btn" title="Switch language">中文</button>
+        <label class="switch" aria-label="Enable MiniX">
+          <input type="checkbox" id="enabledToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <main class="controls" id="controlsSection">
+      <section class="card">
+        <div class="row">
+          <span class="label" data-i18n="feedWidth">Feed Width</span>
+          <span class="value" id="widthValue">70%</span>
+        </div>
+        <input
+          type="range"
+          id="widthSlider"
+          min="50"
+          max="76"
+          step="1"
+          value="70"
+          class="range-input"
+        >
+        <div class="presets">
+          <button type="button" class="preset-btn" data-width-pct="60" data-i18n="widthCompact">Compact 60%</button>
+          <button type="button" class="preset-btn" data-width-pct="70" data-i18n="widthDefault">Default 70%</button>
+          <button type="button" class="preset-btn" data-width-pct="75" data-i18n="widthWide">Wide 75%</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <span class="label" data-i18n="fontSize">Post Font Size</span>
+          <span class="value" id="fontSizeValue">15px (Native)</span>
+        </div>
+        <input
+          type="range"
+          id="fontSizeSlider"
+          min="14"
+          max="20"
+          step="1"
+          value="15"
+          class="range-input"
+        >
+        <div class="presets">
+          <button type="button" class="preset-btn" data-font-size="15" data-i18n="fontNative">Native 15</button>
+          <button type="button" class="preset-btn" data-font-size="16" data-i18n="fontComfy">Comfy 16</button>
+          <button type="button" class="preset-btn" data-font-size="18" data-i18n="fontLarge">Large 18</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <label class="toggle-row">
+          <div>
+            <div class="label" data-i18n="enhancedRead">Reading Typography</div>
+            <div class="hint" data-i18n="enhancedReadHint">Slightly increase line height &amp; spacing</div>
+          </div>
+          <span class="switch small">
+            <input type="checkbox" id="enhancedReadToggle" checked>
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <div class="divider"></div>
+
+        <label class="toggle-row">
+          <div>
+            <div class="label" data-i18n="hideFloating">Hide Floating Drawers</div>
+            <div class="hint" data-i18n="hideFloatingHint">Hide bottom-right Grok / Chat buttons</div>
+          </div>
+          <span class="switch small">
+            <input type="checkbox" id="hideFloatingToggle">
+            <span class="slider"></span>
+          </span>
+        </label>
+      </section>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

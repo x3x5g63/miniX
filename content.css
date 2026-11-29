@@ -1,0 +1,352 @@
+/* MiniX - Clean X Reader
+ * Applied at document_start to prevent layout shifts (FOUC) and jumping on /search.
+ */
+
+html[data-minix="enabled"] {
+  --minix-width-pct: 70;
+  --minix-card-border: rgb(239, 243, 244);
+}
+
+html[data-minix="enabled"][data-minix-theme="dim"] {
+  --minix-card-border: rgb(56, 68, 77);
+}
+
+html[data-minix="enabled"][data-minix-theme="dark"] {
+  --minix-card-border: rgb(47, 51, 54);
+}
+
+/* 1. Left sidebar: 20% browser width on desktop, nav block aligned to the right edge (native 20px font) */
+html[data-minix="enabled"] header[role="banner"] {
+  align-items: flex-end !important;
+}
+
+@media (min-width: 1265px) {
+  html[data-minix="enabled"] header[role="banner"] {
+    flex: 0 0 20% !important;
+    width: 20% !important;
+    min-width: 224px !important;
+    max-width: 20% !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-minix="enabled"] header[role="banner"] > div,
+  html[data-minix="enabled"] header[role="banner"] > div > div,
+  html[data-minix="enabled"] header[role="banner"] > div > div > div {
+    width: 208px !important;
+    min-width: 208px !important;
+    max-width: 208px !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-minix="enabled"] header[role="banner"] > div {
+    margin-right: 16px !important;
+  }
+
+  html[data-minix="enabled"] header[role="banner"] > div > div > div {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  html[data-minix="enabled"] header[role="banner"] nav[role="navigation"] a > div,
+  html[data-minix="enabled"] header[role="banner"] nav[role="navigation"] button > div {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  html[data-minix="enabled"] header[role="banner"] nav[role="navigation"] a > div > div:nth-child(2),
+  html[data-minix="enabled"] header[role="banner"] nav[role="navigation"] button > div > div:nth-child(2) {
+    margin-left: 12px !important;
+    margin-right: 4px !important;
+  }
+
+  html[data-minix="enabled"] header[role="banner"] [data-testid="SideNav_NewTweet_Button"],
+  html[data-minix="enabled"] header[role="banner"] [data-testid="SideNav_AccountSwitcher_Button"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* 2. Hide right sidebar (recommendations, trends, who to follow, footer) */
+html[data-minix="enabled"] [data-testid="sidebarColumn"] {
+  display: none !important;
+}
+
+/* 3. Main area: 80% remaining width -> 70% post column + 10% right space for Grok / Chat */
+html[data-minix="enabled"] main[role="main"] {
+  overflow-x: clip !important;
+}
+
+html[data-minix="enabled"] main[role="main"]:has([data-testid="primaryColumn"]) {
+  align-items: flex-start !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 1265px) {
+  html[data-minix="enabled"] main[role="main"]:has([data-testid="primaryColumn"]) {
+    flex: 1 1 80% !important;
+    width: 80% !important;
+    max-width: 80% !important;
+  }
+
+  html[data-minix="enabled"] main[role="main"] > div:has([data-testid="primaryColumn"]) {
+    width: calc(var(--minix-width-pct, 70) / 80 * 100%) !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 1264px) {
+  html[data-minix="enabled"] main[role="main"] > div:has([data-testid="primaryColumn"]) {
+    width: calc(100% - 24px) !important;
+    max-width: 100% !important;
+  }
+}
+
+html[data-minix="enabled"] main[role="main"] > div:has([data-testid="primaryColumn"]) > div:has(> [data-testid="primaryColumn"]) {
+  width: 100% !important;
+  max-width: 100% !important;
+  justify-content: flex-start !important;
+}
+
+/* 4. Widen primaryColumn deterministically without outer border lines */
+html[data-minix="enabled"] [data-testid="primaryColumn"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: calc(100vh - 24px) !important;
+  flex: 1 1 auto !important;
+  box-sizing: border-box !important;
+  border-width: 0 !important;
+  border-radius: 16px !important;
+  margin-top: 12px !important;
+  margin-bottom: 12px !important;
+  overflow: clip !important;
+}
+
+/* Keep inner timeline & post wrappers aligned with primaryColumn width (overrides X's 600px cap) */
+html[data-minix="enabled"] [data-testid="primaryColumn"] > div,
+html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div,
+html[data-minix="enabled"] [data-testid="primaryColumn"] div:has(section[role="region"]),
+html[data-minix="enabled"] [data-testid="primaryColumn"] section[role="region"],
+html[data-minix="enabled"] [data-testid="primaryColumn"] section[role="region"] > div,
+html[data-minix="enabled"] [data-testid="primaryColumn"] section[role="region"] div:has([data-testid="cellInnerDiv"]),
+html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"],
+html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] > div,
+html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] div:has(> article[data-testid="tweet"]),
+html[data-minix="enabled"] [data-testid="primaryColumn"] article[data-testid="tweet"] {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Remove native straight horizontal divider under sticky top bar ("For you | Following") */
+html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:first-child,
+html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:first-child div:not(:has(input)),
+html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:first-child nav,
+html[data-minix="enabled"] [data-testid="primaryColumn"] [role="tablist"] {
+  border-bottom-width: 0 !important;
+}
+
+/* Remove native straight horizontal divider between composer and timeline */
+html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) + div:empty,
+html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) + div:not(:has(section)):not(:has(article)):not(:has(button)):not(:has(a)),
+html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) > div:empty,
+html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] > div > div:empty {
+  display: none !important;
+}
+
+html[data-minix="enabled"] [data-testid="primaryColumn"] div:has(section[role="region"]),
+html[data-minix="enabled"] [data-testid="primaryColumn"] section[role="region"] {
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
+}
+
+/* Rounded card styling for Composer ("What's happening?") */
+html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) {
+  padding: 12px 14px 8px !important;
+  box-sizing: border-box !important;
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
+}
+
+html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) > div:not(:empty) {
+  border: 1px solid var(--minix-card-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-sizing: border-box !important;
+}
+
+/* Rounded card styling for "Show N posts" / timeline action banners
+ * Note: Put vertical spacing on cellInnerDiv > div (not cellInnerDiv itself) so
+ * ResizeObserver's contentRect.height includes the gap and never overlaps cards.
+ */
+html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:not(:has(article[data-testid="tweet"])):has(button) {
+  padding: 0 !important;
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
+}
+
+html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:not(:has(article[data-testid="tweet"])):has(button) > div {
+  padding: 8px 14px !important;
+  box-sizing: border-box !important;
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
+}
+
+html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:not(:has(article[data-testid="tweet"])):has(button) > div > div:not(:empty) {
+  border: 1px solid var(--minix-card-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-sizing: border-box !important;
+}
+
+/* Rounded card styling for each post (spacing on cellInnerDiv > div for accurate virtualizer measurement) */
+html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has(article[data-testid="tweet"]) {
+  padding: 0 !important;
+}
+
+html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has(article[data-testid="tweet"]) > div {
+  padding: 8px 14px !important;
+  box-sizing: border-box !important;
+  border-bottom-width: 0 !important;
+}
+
+html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has(article[data-testid="tweet"]) > div > div {
+  border-bottom-width: 0 !important;
+}
+
+html[data-minix="enabled"] [data-testid="primaryColumn"] article[data-testid="tweet"] {
+  border: 1px solid var(--minix-card-border) !important;
+  border-radius: 16px !important;
+  padding-top: 4px !important;
+  padding-bottom: 6px !important;
+  padding-left: 5% !important;
+  padding-right: 5% !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+}
+
+/* 4. Prevent browser scroll-anchoring from fighting X's virtualized timeline on /search & /home */
+html[data-minix="enabled"] [data-testid="primaryColumn"] section[role="region"] {
+  overflow-anchor: none;
+}
+
+/* 5. Optional reading comfort enhancement & custom post font size */
+html[data-minix="enabled"][data-minix-read="enhanced"] [data-testid="tweetText"] {
+  line-height: 1.55 !important;
+  letter-spacing: 0.01em;
+}
+
+html[data-minix="enabled"][data-minix-font="custom"] [data-testid="tweetText"],
+html[data-minix="enabled"][data-minix-font="custom"] [data-testid="tweetText"] span {
+  font-size: var(--minix-font-size, 15px) !important;
+}
+
+/* 6. Optional: hide bottom-right floating Grok / Chat drawers */
+html[data-minix="enabled"][data-minix-hide-floating="true"] [data-testid="GrokDrawer"],
+html[data-minix="enabled"][data-minix-hide-floating="true"] [data-testid="DMDrawer"] {
+  display: none !important;
+}
+
+/* 7. Bottom-right floating Search icon & expandable search entry (stacked above Grok / Chat) */
+#minix-search-widget {
+  display: none;
+  position: fixed;
+  bottom: 148px;
+  right: 20px;
+  z-index: 60;
+  align-items: center;
+  flex-direction: row-reverse;
+  gap: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html[data-minix="enabled"] #minix-search-widget {
+  display: flex;
+}
+
+html[data-minix="enabled"][data-minix-hide-floating="true"] #minix-search-widget {
+  bottom: 20px;
+}
+
+#minix-search-widget {
+  --minix-s-bg: #ffffff;
+  --minix-s-hover: #f7f9f9;
+  --minix-s-text: #0f1419;
+  --minix-s-muted: #536471;
+  --minix-s-border: rgba(15, 20, 25, 0.12);
+  --minix-s-shadow: rgba(101, 119, 134, 0.2) 0px 0px 15px, rgba(101, 119, 134, 0.15) 0px 0px 3px 1px;
+}
+
+html[data-minix-theme="dim"] #minix-search-widget {
+  --minix-s-bg: #15202b;
+  --minix-s-hover: #1e2732;
+  --minix-s-text: #f7f9f9;
+  --minix-s-muted: #8b98a5;
+  --minix-s-border: rgba(255, 255, 255, 0.12);
+  --minix-s-shadow: rgba(136, 153, 166, 0.2) 0px 0px 15px, rgba(136, 153, 166, 0.15) 0px 0px 3px 1px;
+}
+
+html[data-minix-theme="dark"] #minix-search-widget {
+  --minix-s-bg: #000000;
+  --minix-s-hover: #16181c;
+  --minix-s-text: #e7e9ea;
+  --minix-s-muted: #71767b;
+  --minix-s-border: rgba(255, 255, 255, 0.15);
+  --minix-s-shadow: rgba(255, 255, 255, 0.2) 0px 0px 15px, rgba(255, 255, 255, 0.15) 0px 0px 3px 1px;
+}
+
+#minix-search-trigger {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid var(--minix-s-border);
+  background: var(--minix-s-bg);
+  color: var(--minix-s-text);
+  box-shadow: var(--minix-s-shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+#minix-search-trigger:hover {
+  background: var(--minix-s-hover);
+}
+
+#minix-search-trigger:active {
+  transform: scale(0.96);
+}
+
+#minix-search-form {
+  display: none;
+  align-items: center;
+  width: 300px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #1d9bf0;
+  background: var(--minix-s-bg);
+  box-shadow: var(--minix-s-shadow);
+  box-sizing: border-box;
+}
+
+#minix-search-widget.open #minix-search-form {
+  display: flex;
+}
+
+#minix-search-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--minix-s-text);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+#minix-search-input::placeholder {
+  color: var(--minix-s-muted);
+}
