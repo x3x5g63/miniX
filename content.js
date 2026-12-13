@@ -97,7 +97,7 @@
       }
 
       const candidates = document.querySelectorAll(
-        '[data-testid="GrokDrawer"] button, [data-testid="DMDrawer"] button, [data-testid="GrokDrawer"], [data-testid="DMDrawer"]'
+        'button[aria-label="Expand Grok"], button[aria-label="Chat"], [data-testid="GrokDrawer"] button, [data-testid="DMDrawer"] button'
       );
       let topButton = null;
       let topRect = null;
@@ -151,7 +151,7 @@
     trigger.addEventListener("click", (e) => {
       e.stopPropagation();
       const nativeInput = document.querySelector(
-        '[data-testid="primaryColumn"] [data-testid="SearchBox_Search_Input"]'
+        '[data-testid="primaryColumn"] [data-testid="SearchBox_Search_Input"], main [data-testid="SearchBox_Search_Input"]'
       );
       if (nativeInput) {
         nativeInput.focus();

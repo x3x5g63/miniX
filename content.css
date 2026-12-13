@@ -1,4 +1,7 @@
 /* MiniX - Clean X Reader
+ * Supports BOTH X web frontends simultaneously with zero selector conflict:
+ *   A. Classic react-native-web DOM   -> scoped to :has(#react-root)
+ *   B. New 2026 CSS Grid + Tailwind   -> scoped to :not(:has(#react-root))
  * Applied at document_start to prevent layout shifts (FOUC) and jumping on /search.
  */
 
@@ -15,13 +18,16 @@ html[data-minix="enabled"][data-minix-theme="dark"] {
   --minix-card-border: rgb(47, 51, 54);
 }
 
-/* 1. Left sidebar: 20% browser width on desktop, nav block aligned to the right edge (native 20px font) */
-html[data-minix="enabled"] header[role="banner"] {
+/* ==========================================================================
+ * A. CLASSIC X FRONTEND (:has(#react-root))
+ * ========================================================================== */
+
+html[data-minix="enabled"]:has(#react-root) header[role="banner"] {
   align-items: flex-end !important;
 }
 
 @media (min-width: 1265px) {
-  html[data-minix="enabled"] header[role="banner"] {
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] {
     flex: 0 0 20% !important;
     width: 20% !important;
     min-width: 224px !important;
@@ -29,87 +35,84 @@ html[data-minix="enabled"] header[role="banner"] {
     box-sizing: border-box !important;
   }
 
-  html[data-minix="enabled"] header[role="banner"] > div,
-  html[data-minix="enabled"] header[role="banner"] > div > div,
-  html[data-minix="enabled"] header[role="banner"] > div > div > div {
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] > div,
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] > div > div,
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] > div > div > div {
     width: 208px !important;
     min-width: 208px !important;
     max-width: 208px !important;
     box-sizing: border-box !important;
   }
 
-  html[data-minix="enabled"] header[role="banner"] > div {
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] > div {
     margin-right: 16px !important;
   }
 
-  html[data-minix="enabled"] header[role="banner"] > div > div > div {
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] > div > div > div {
     padding-left: 6px !important;
     padding-right: 6px !important;
   }
 
-  html[data-minix="enabled"] header[role="banner"] nav[role="navigation"] a > div,
-  html[data-minix="enabled"] header[role="banner"] nav[role="navigation"] button > div {
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] nav[role="navigation"] a > div,
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] nav[role="navigation"] button > div {
     padding-left: 10px !important;
     padding-right: 10px !important;
   }
 
-  html[data-minix="enabled"] header[role="banner"] nav[role="navigation"] a > div > div:nth-child(2),
-  html[data-minix="enabled"] header[role="banner"] nav[role="navigation"] button > div > div:nth-child(2) {
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] nav[role="navigation"] a > div > div:nth-child(2),
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] nav[role="navigation"] button > div > div:nth-child(2) {
     margin-left: 12px !important;
     margin-right: 4px !important;
   }
 
-  html[data-minix="enabled"] header[role="banner"] [data-testid="SideNav_NewTweet_Button"],
-  html[data-minix="enabled"] header[role="banner"] [data-testid="SideNav_AccountSwitcher_Button"] {
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] [data-testid="SideNav_NewTweet_Button"],
+  html[data-minix="enabled"]:has(#react-root) header[role="banner"] [data-testid="SideNav_AccountSwitcher_Button"] {
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
   }
 }
 
-/* 2. Hide right sidebar (recommendations, trends, who to follow, footer) */
-html[data-minix="enabled"] [data-testid="sidebarColumn"] {
+html[data-minix="enabled"]:has(#react-root) [data-testid="sidebarColumn"] {
   display: none !important;
 }
 
-/* 3. Main area: 80% remaining width -> 70% post column + 10% right space for Grok / Chat */
-html[data-minix="enabled"] main[role="main"] {
+html[data-minix="enabled"]:has(#react-root) main[role="main"] {
   overflow-x: clip !important;
 }
 
-html[data-minix="enabled"] main[role="main"]:has([data-testid="primaryColumn"]) {
+html[data-minix="enabled"]:has(#react-root) main[role="main"]:has([data-testid="primaryColumn"]) {
   align-items: flex-start !important;
   box-sizing: border-box !important;
 }
 
 @media (min-width: 1265px) {
-  html[data-minix="enabled"] main[role="main"]:has([data-testid="primaryColumn"]) {
+  html[data-minix="enabled"]:has(#react-root) main[role="main"]:has([data-testid="primaryColumn"]) {
     flex: 1 1 80% !important;
     width: 80% !important;
     max-width: 80% !important;
   }
 
-  html[data-minix="enabled"] main[role="main"] > div:has([data-testid="primaryColumn"]) {
+  html[data-minix="enabled"]:has(#react-root) main[role="main"] > div:has([data-testid="primaryColumn"]) {
     width: calc(var(--minix-width-pct, 70) / 80 * 100%) !important;
     max-width: 100% !important;
   }
 }
 
 @media (max-width: 1264px) {
-  html[data-minix="enabled"] main[role="main"] > div:has([data-testid="primaryColumn"]) {
+  html[data-minix="enabled"]:has(#react-root) main[role="main"] > div:has([data-testid="primaryColumn"]) {
     width: calc(100% - 24px) !important;
     max-width: 100% !important;
   }
 }
 
-html[data-minix="enabled"] main[role="main"] > div:has([data-testid="primaryColumn"]) > div:has(> [data-testid="primaryColumn"]) {
+html[data-minix="enabled"]:has(#react-root) main[role="main"] > div:has([data-testid="primaryColumn"]) > div:has(> [data-testid="primaryColumn"]) {
   width: 100% !important;
   max-width: 100% !important;
   justify-content: flex-start !important;
 }
 
-/* 4. Widen primaryColumn deterministically without outer border lines */
-html[data-minix="enabled"] [data-testid="primaryColumn"] {
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
@@ -123,98 +126,95 @@ html[data-minix="enabled"] [data-testid="primaryColumn"] {
   overflow: clip !important;
 }
 
-/* Keep inner timeline & post wrappers aligned with primaryColumn width (overrides X's 600px cap) */
-html[data-minix="enabled"] [data-testid="primaryColumn"] > div,
-html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div,
-html[data-minix="enabled"] [data-testid="primaryColumn"] div:has(section[role="region"]),
-html[data-minix="enabled"] [data-testid="primaryColumn"] section[role="region"],
-html[data-minix="enabled"] [data-testid="primaryColumn"] section[role="region"] > div,
-html[data-minix="enabled"] [data-testid="primaryColumn"] section[role="region"] div:has([data-testid="cellInnerDiv"]),
-html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"],
-html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] > div,
-html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] div:has(> article[data-testid="tweet"]),
-html[data-minix="enabled"] [data-testid="primaryColumn"] article[data-testid="tweet"] {
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] > div,
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] > div > div,
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] div:has(section[role="region"]),
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] section[role="region"],
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] section[role="region"] > div,
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] section[role="region"] div:has([data-testid="cellInnerDiv"]),
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"],
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] > div,
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] div:has(> article[data-testid="tweet"]),
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] article[data-testid="tweet"] {
   width: 100% !important;
   max-width: 100% !important;
 }
 
-/* Remove native straight horizontal divider under sticky top bar ("For you | Following") */
-html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:first-child,
-html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:first-child div:not(:has(input)),
-html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:first-child nav,
-html[data-minix="enabled"] [data-testid="primaryColumn"] [role="tablist"] {
+/* Remove native straight horizontal divider under sticky top bar */
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] > div > div:first-child,
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] > div > div:first-child div:not(:has(input)),
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] > div > div:first-child nav,
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] [role="tablist"] {
   border-bottom-width: 0 !important;
 }
 
-/* Remove native straight horizontal divider between composer and timeline */
-html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) + div:empty,
-html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) + div:not(:has(section)):not(:has(article)):not(:has(button)):not(:has(a)),
-html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) > div:empty,
-html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] > div > div:empty {
+/* Remove native straight horizontal dividers around composer */
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) + div:empty,
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) + div:not(:has(section)):not(:has(article)):not(:has(button)):not(:has(a)),
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) > div:empty,
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] > div > div:empty {
   display: none !important;
 }
 
-html[data-minix="enabled"] [data-testid="primaryColumn"] div:has(section[role="region"]),
-html[data-minix="enabled"] [data-testid="primaryColumn"] section[role="region"] {
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] div:has(section[role="region"]),
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] section[role="region"] {
   border-top-width: 0 !important;
   border-bottom-width: 0 !important;
+  overflow-anchor: none;
 }
 
-/* Rounded card styling for Composer ("What's happening?") */
-html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) {
+/* Rounded card: Composer */
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) {
   padding: 12px 14px 8px !important;
   box-sizing: border-box !important;
   border-top-width: 0 !important;
   border-bottom-width: 0 !important;
 }
 
-html[data-minix="enabled"] [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) > div:not(:empty) {
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) > div:not(:empty) {
   border: 1px solid var(--minix-card-border) !important;
   border-radius: 16px !important;
   overflow: hidden;
   box-sizing: border-box !important;
 }
 
-/* Rounded card styling for "Show N posts" / timeline action banners
- * Note: Put vertical spacing on cellInnerDiv > div (not cellInnerDiv itself) so
- * ResizeObserver's contentRect.height includes the gap and never overlaps cards.
- */
-html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:not(:has(article[data-testid="tweet"])):has(button) {
+/* Rounded card: "Show N posts" / timeline action banners */
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:not(:has(article[data-testid="tweet"])):has(button) {
   padding: 0 !important;
   border-top-width: 0 !important;
   border-bottom-width: 0 !important;
 }
 
-html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:not(:has(article[data-testid="tweet"])):has(button) > div {
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:not(:has(article[data-testid="tweet"])):has(button) > div {
   padding: 8px 14px !important;
   box-sizing: border-box !important;
   border-top-width: 0 !important;
   border-bottom-width: 0 !important;
 }
 
-html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:not(:has(article[data-testid="tweet"])):has(button) > div > div:not(:empty) {
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:not(:has(article[data-testid="tweet"])):has(button) > div > div:not(:empty) {
   border: 1px solid var(--minix-card-border) !important;
   border-radius: 16px !important;
   overflow: hidden;
   box-sizing: border-box !important;
 }
 
-/* Rounded card styling for each post (spacing on cellInnerDiv > div for accurate virtualizer measurement) */
-html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has(article[data-testid="tweet"]) {
+/* Rounded card: Posts (spacing on cellInnerDiv > div for accurate virtualizer measurement) */
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has(article[data-testid="tweet"]) {
   padding: 0 !important;
 }
 
-html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has(article[data-testid="tweet"]) > div {
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has(article[data-testid="tweet"]) > div {
   padding: 8px 14px !important;
   box-sizing: border-box !important;
   border-bottom-width: 0 !important;
 }
 
-html[data-minix="enabled"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has(article[data-testid="tweet"]) > div > div {
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has(article[data-testid="tweet"]) > div > div {
   border-bottom-width: 0 !important;
 }
 
-html[data-minix="enabled"] [data-testid="primaryColumn"] article[data-testid="tweet"] {
+html[data-minix="enabled"]:has(#react-root) [data-testid="primaryColumn"] article[data-testid="tweet"] {
   border: 1px solid var(--minix-card-border) !important;
   border-radius: 16px !important;
   padding-top: 4px !important;
@@ -225,29 +225,181 @@ html[data-minix="enabled"] [data-testid="primaryColumn"] article[data-testid="tw
   overflow: hidden;
 }
 
-/* 4. Prevent browser scroll-anchoring from fighting X's virtualized timeline on /search & /home */
-html[data-minix="enabled"] [data-testid="primaryColumn"] section[role="region"] {
-  overflow-anchor: none;
-}
-
-/* 5. Optional reading comfort enhancement & custom post font size */
-html[data-minix="enabled"][data-minix-read="enhanced"] [data-testid="tweetText"] {
+/* Reading typography & custom post font size (Classic) */
+html[data-minix="enabled"][data-minix-read="enhanced"]:has(#react-root) [data-testid="tweetText"] {
   line-height: 1.55 !important;
   letter-spacing: 0.01em;
 }
 
-html[data-minix="enabled"][data-minix-font="custom"] [data-testid="tweetText"],
-html[data-minix="enabled"][data-minix-font="custom"] [data-testid="tweetText"] span {
+html[data-minix="enabled"][data-minix-font="custom"]:has(#react-root) [data-testid="tweetText"],
+html[data-minix="enabled"][data-minix-font="custom"]:has(#react-root) [data-testid="tweetText"] span {
   font-size: var(--minix-font-size, 15px) !important;
 }
 
-/* 6. Optional: hide bottom-right floating Grok / Chat drawers */
-html[data-minix="enabled"][data-minix-hide-floating="true"] [data-testid="GrokDrawer"],
-html[data-minix="enabled"][data-minix-hide-floating="true"] [data-testid="DMDrawer"] {
+html[data-minix="enabled"][data-minix-hide-floating="true"]:has(#react-root) [data-testid="GrokDrawer"],
+html[data-minix="enabled"][data-minix-hide-floating="true"]:has(#react-root) [data-testid="DMDrawer"] {
   display: none !important;
 }
 
-/* 7. Bottom-right floating Search icon & expandable search entry (stacked above Grok / Chat) */
+/* ==========================================================================
+ * B. NEW 2026 CSS GRID X FRONTEND (:not(:has(#react-root)))
+ * ========================================================================== */
+
+html[data-minix="enabled"]:not(:has(#react-root)) {
+  --x-main-column-width: 100% !important;
+  --x-timeline-max-width: 100% !important;
+}
+
+@media (min-width: 1265px) {
+  html[data-minix="enabled"]:not(:has(#react-root)) body > div:has(main) {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  html[data-minix="enabled"]:not(:has(#react-root)) body > div:has(main) > div:has(> div > main) {
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-template-columns: max(20%, 240px) minmax(0, 1fr) !important;
+  }
+
+  html[data-minix="enabled"]:not(:has(#react-root)) body > div:has(main) > div:has(> div > main) > div:first-child {
+    display: flex !important;
+    justify-content: flex-end !important;
+    min-width: 0 !important;
+  }
+
+  html[data-minix="enabled"]:not(:has(#react-root)) div:has(> main) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  html[data-minix="enabled"]:not(:has(#react-root)) main {
+    --x-main-column-width: 100% !important;
+    --x-timeline-max-width: 100% !important;
+    width: min(calc(var(--minix-width-pct, 70) * 1vw), 100%) !important;
+    max-width: min(calc(var(--minix-width-pct, 70) * 1vw), 100%) !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 1264px) {
+  html[data-minix="enabled"]:not(:has(#react-root)) div:has(> main) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html[data-minix="enabled"]:not(:has(#react-root)) main {
+    --x-main-column-width: 100% !important;
+    --x-timeline-max-width: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) body > div:has(main) aside {
+  display: none !important;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main {
+  border-width: 0 !important;
+  overflow-x: clip !important;
+  --x-main-column-width: 100% !important;
+  --x-timeline-max-width: 100% !important;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main > div {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main header > div,
+html[data-minix="enabled"]:not(:has(#react-root)) main header > div > div {
+  border-bottom-width: 0 !important;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main > div > div:has(> form) {
+  border-width: 0 !important;
+  padding: 12px 14px 8px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main > div > div:has(> form) > form {
+  border: 1px solid var(--minix-card-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-sizing: border-box !important;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main section {
+  overflow-anchor: none;
+  border-width: 0 !important;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main section > div > div > div:has(> ul) {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main section ul > li > div {
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main section ul > li:has(article) > div,
+html[data-minix="enabled"]:not(:has(#react-root)) main section div:has(> article):not(:has(article article)) {
+  padding: 8px 14px !important;
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main section article:not(article article) {
+  border: 1px solid var(--minix-card-border) !important;
+  border-radius: 16px !important;
+  padding: 12px 5% !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main section ul > li:not(:has(article)):has(button) > div {
+  padding: 8px 14px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-minix="enabled"]:not(:has(#react-root)) main section ul > li:not(:has(article)):has(button) > div > button,
+html[data-minix="enabled"]:not(:has(#react-root)) main section ul > li:not(:has(article)):has(button) > div > div:not(:empty) {
+  border: 1px solid var(--minix-card-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-sizing: border-box !important;
+}
+
+html[data-minix="enabled"][data-minix-read="enhanced"]:not(:has(#react-root)) main article > div > div:nth-child(2) > div:nth-child(2) {
+  line-height: 1.55 !important;
+  letter-spacing: 0.01em;
+}
+
+html[data-minix="enabled"][data-minix-font="custom"]:not(:has(#react-root)) main article > div > div:nth-child(2) > div:nth-child(2),
+html[data-minix="enabled"][data-minix-font="custom"]:not(:has(#react-root)) main article > div > div:nth-child(2) > div:nth-child(2) span,
+html[data-minix="enabled"][data-minix-font="custom"]:not(:has(#react-root)) main article > div > div:nth-child(2) > div:nth-child(2) p {
+  font-size: var(--minix-font-size, 15px) !important;
+}
+
+html[data-minix="enabled"][data-minix-hide-floating="true"]:not(:has(#react-root)) div:has(> button[aria-label="Expand Grok"]),
+html[data-minix="enabled"][data-minix-hide-floating="true"]:not(:has(#react-root)) div:has(> button[aria-label="Chat"]),
+html[data-minix="enabled"][data-minix-hide-floating="true"]:not(:has(#react-root)) button[aria-label="Expand Grok"],
+html[data-minix="enabled"][data-minix-hide-floating="true"]:not(:has(#react-root)) button[aria-label="Chat"] {
+  display: none !important;
+}
+
+/* ==========================================================================
+ * C. SHARED FLOATING SEARCH WIDGET (BOTH FRONTENDS)
+ * ========================================================================== */
+
 #minix-search-widget {
   display: none;
   position: fixed;
