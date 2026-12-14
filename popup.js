@@ -3,7 +3,7 @@ const DEFAULTS = {
   columnWidthPct: 70,
   fontSize: 15,
   enhancedRead: true,
-  hideFloating: false,
+  hideFloating: true,
   lang: "en",
 };
 
@@ -24,8 +24,8 @@ const I18N = {
     fontLarge: "Large 18",
     enhancedRead: "Reading Typography",
     enhancedReadHint: "Slightly increase line height & spacing",
-    hideFloating: "Hide Floating Drawers",
-    hideFloatingHint: "Hide bottom-right Grok / Chat buttons",
+    hideFloating: "Hide Floating Buttons",
+    hideFloatingHint: "Hide bottom-right Search / Grok / Chat",
   },
   zh: {
     pageTitle: "MiniX 设置",
@@ -43,8 +43,8 @@ const I18N = {
     fontLarge: "大号 18",
     enhancedRead: "优化阅读排版",
     enhancedReadHint: "适当增加正文行距与字距",
-    hideFloating: "隐藏右下角悬浮窗",
-    hideFloatingHint: "隐藏 Grok / Chat 悬浮按钮",
+    hideFloating: "隐藏右下角悬浮按钮",
+    hideFloatingHint: "隐藏 Search / Grok / Chat 悬浮按钮",
   },
 };
 

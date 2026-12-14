@@ -4,7 +4,7 @@
     columnWidthPct: 70,
     fontSize: 15,
     enhancedRead: true,
-    hideFloating: false,
+    hideFloating: true,
   };
 
   function applySettings(prefs) {
@@ -56,7 +56,8 @@
   }
 
   function mountSearchWidget() {
-    if (!document.body || document.getElementById("minix-search-widget")) return;
+    if (!document.body) return;
+    document.getElementById("minix-search-widget")?.remove();
 
     const widget = document.createElement("div");
     widget.id = "minix-search-widget";
@@ -149,11 +150,16 @@
     }
 
     trigger.addEventListener("click", (e) => {
+      e.preventDefault();
       e.stopPropagation();
       const nativeInput = document.querySelector(
         '[data-testid="primaryColumn"] [data-testid="SearchBox_Search_Input"], main [data-testid="SearchBox_Search_Input"]'
       );
-      if (nativeInput) {
+      const isNativeVisible =
+        nativeInput &&
+        nativeInput.offsetParent !== null &&
+        nativeInput.getBoundingClientRect().width > 0;
+      if (isNativeVisible) {
         nativeInput.focus();
         nativeInput.select();
         return;

@@ -236,11 +236,6 @@ html[data-minix="enabled"][data-minix-font="custom"]:has(#react-root) [data-test
   font-size: var(--minix-font-size, 15px) !important;
 }
 
-html[data-minix="enabled"][data-minix-hide-floating="true"]:has(#react-root) [data-testid="GrokDrawer"],
-html[data-minix="enabled"][data-minix-hide-floating="true"]:has(#react-root) [data-testid="DMDrawer"] {
-  display: none !important;
-}
-
 /* ==========================================================================
  * B. NEW 2026 CSS GRID X FRONTEND (:not(:has(#react-root)))
  * ========================================================================== */
@@ -389,10 +384,14 @@ html[data-minix="enabled"][data-minix-font="custom"]:not(:has(#react-root)) main
   font-size: var(--minix-font-size, 15px) !important;
 }
 
-html[data-minix="enabled"][data-minix-hide-floating="true"]:not(:has(#react-root)) div:has(> button[aria-label="Expand Grok"]),
-html[data-minix="enabled"][data-minix-hide-floating="true"]:not(:has(#react-root)) div:has(> button[aria-label="Chat"]),
-html[data-minix="enabled"][data-minix-hide-floating="true"]:not(:has(#react-root)) button[aria-label="Expand Grok"],
-html[data-minix="enabled"][data-minix-hide-floating="true"]:not(:has(#react-root)) button[aria-label="Chat"] {
+/* Shared: hide bottom-right floating Grok / Chat buttons across both frontends */
+html[data-minix="enabled"][data-minix-hide-floating="true"] [data-testid$="Drawer"]:not(nav *):not(header *),
+html[data-minix="enabled"][data-minix-hide-floating="true"] div:has(> button[aria-label="Expand Grok"]):not(nav *):not(header *),
+html[data-minix="enabled"][data-minix-hide-floating="true"] div:has(> button[aria-label*="Chat"]):not(nav *):not(header *),
+html[data-minix="enabled"][data-minix-hide-floating="true"] div:has(> [role="button"][aria-label*="Chat"]):not(nav *):not(header *),
+html[data-minix="enabled"][data-minix-hide-floating="true"] button[aria-label="Expand Grok"]:not(nav *):not(header *),
+html[data-minix="enabled"][data-minix-hide-floating="true"] button[aria-label*="Chat"]:not(nav *):not(header *),
+html[data-minix="enabled"][data-minix-hide-floating="true"] [role="button"][aria-label*="Chat"]:not(nav *):not(header *) {
   display: none !important;
 }
 
@@ -405,7 +404,8 @@ html[data-minix="enabled"][data-minix-hide-floating="true"]:not(:has(#react-root
   position: fixed;
   bottom: 148px;
   right: 20px;
-  z-index: 60;
+  z-index: 2147483647;
+  pointer-events: auto;
   align-items: center;
   flex-direction: row-reverse;
   gap: 10px;
@@ -417,7 +417,7 @@ html[data-minix="enabled"] #minix-search-widget {
 }
 
 html[data-minix="enabled"][data-minix-hide-floating="true"] #minix-search-widget {
-  bottom: 20px;
+  display: none !important;
 }
 
 #minix-search-widget {
